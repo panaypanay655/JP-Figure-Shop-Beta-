@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shop | JP Figure Shop</title>
+  
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    * { box-sizing: border-box; }
+    body { margin:0; font-family: 'Noto Sans JP', sans-serif; background:#f5f5f5; color:#222; }
+    a { text-decoration: none; color: inherit; }
+
+    header { background:#fff; border-bottom:1px solid #e5e5e5; }
+    .nav { max-width:1200px; margin:auto; padding:14px 20px; display:flex; justify-content:space-between; align-items:center; }
+    .logo { font-weight:700; font-size:20px; }
+    .nav-links a { margin-left:18px; font-size:14px; }
+
+    .shop-header { max-width:1200px; margin:auto; padding:40px 20px; text-align:center; }
+    .shop-header h1 { font-size:32px; margin-bottom:10px; }
+    .shop-header p { font-size:16px; color:#555; }
+
+    .filter { max-width:1200px; margin:auto; padding:0 20px 20px; display:flex; gap:10px; flex-wrap:wrap; }
+    .filter button { padding:8px 16px; border:none; background:#e60012; color:#fff; cursor:pointer; border-radius:4px; }
+    .filter button:hover { background:#c4000f; }
+
+    .products {
+      max-width:1200px;
+      margin:auto;
+      padding:20px;
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(240px,1fr));
+      gap:20px;
+    }
+
+    .product-card {
+      background:#fff;
+      border:1px solid #e5e5e5;
+      padding:15px;
+      text-align:center;
+    }
+
+    .product-card img { width:100%; margin-bottom:10px; }
+    .product-card h3 { font-size:16px; margin:5px 0; }
+    .product-card p { font-size:14px; color:#555; margin:3px 0; }
+
+    .btn-primary {
+      display:inline-block;
+      margin-top:8px;
+      padding:10px 16px;
+      background:#e60012;
+      color:#fff;
+      border-radius:4px;
+      font-size:14px;
+    }
+
+    .btn-primary:hover { background:#c4000f; }
+
+    footer { background:#111; color:#ccc; padding:30px 20px; font-size:13px; }
+    .footer-inner {
+      max-width:1200px;
+      margin:auto;
+      display:grid;
+      grid-template-columns:repeat(auto-fit, minmax(200px,1fr));
+      gap:20px;
+    }
+
+    footer h4 { color:#fff; font-size:14px; margin-bottom:10px; }
+    footer a { color:#ccc; }
+    footer a:hover { color:#fff; }
+
+    @media(max-width:600px){
+      .shop-header h1 { font-size:24px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">JP FIGURE SHOP</div>
+    <div class="nav-links">
+      <a href="index.html">Home</a>
+      <a href="shop.html">Shop</a>
+      <a href="privilege.html">Bonus</a>
+      <a href="cart.html">Cart</a>
+    </div>
+  </div>
+</header>
+
+<div class="shop-header">
+  <h1>All Figures</h1>
+  <p>Browse our wide selection of authentic anime figures from Japan</p>
+</div>
+
+<div class="filter">
+  <button onclick="filterCategory('all')">All</button>
+  <button onclick="filterCategory('1/7')">1/7 Scale</button>
+  <button onclick="filterCategory('1/8')">1/8 Scale</button>
+  <button onclick="filterCategory('limited')">Limited</button>
+</div>
+
+<div class="products" id="productGrid">
+
+  <div class="product-card" data-category="1/7">
+    <img src="th-11134208-7ra0g-mcx7k9zlcdts57.jpg">
+    <h3>Uma Musume Pretty Derby Trio Try iT Figure Still in Love Figure JAPAN Anime NEW</h3>
+    <p>Good Smile Company</p>
+    <p>THB 1,666.91</p>
+    <a href="product1.html?id=4" class="btn-primary">View / Buy</a>
+  </div>
+
+  <div class="product-card" data-category="1/8">
+    <img src="vftbbhj24uem0hvvf24j2952025594513586012.jpg">
+    <h3>Umamusume Pretty Derby Daitaku Helios 1/7 Complete Figure(Pre-order)</h3>
+    <p>Max Factory</p>
+    <p>THB 6,900.00</p>
+    <a href="product1.html?id=5" class="btn-primary">View / Buy</a>
+  </div>
+
+  <div class="product-card" data-category="1/7">
+    <img src="s-l400.jpg">
+    <h3>Gilgamesh Babylonia</h3>
+    <p>Kotobukiya</p>
+    <p>THB 7,900.00</p>
+    <a href="product1.html?id=6" class="btn-primary">View / Buy</a>
+  </div>
+
+  <div class="product-card" data-category="1/7">
+    <img src="teeITACLMADDZ2152024450.jpg">
+    <h3>Firefly - Honkai: Star Rail 1/6 (Imagination Studio)</h3>
+    <p>Good Smile Company</p>
+    <p>THB 15,800</p>
+    <a href="product1.html?id=7" class="btn-primary">View / Buy</a>
+  </div>
+
+  <div class="product-card" data-category="1/7">
+    <img src="b3.jpg">
+    <h3>Honkai: Star Rail Kafka 1/7 Scale Painted Figure</h3>
+    <p>Good Smile Company</p>
+    <p>THB 4,590.00</p>
+    <a href="product1.html?id=8" class="btn-primary">View / Buy</a>
+  </div>
+
+  <div class="product-card" data-category="1/8">
+    <img src="tee5LUERJOT3G251020231148.jpg">
+    <h3>Uma Musume Pretty Derby Daiwa Scarlet Figure (Bandai) </h3>
+    <p>Good Smile Company</p>
+    <p>THB 670</p>
+    <a href="product1.html?id=9" class="btn-primary">View / Buy</a>
+  </div>
+
+  <div class="product-card" data-category="1/8">
+    <img src="n8.jpg">
+    <h3>Uma Musume Pretty Derby - Daiwa Scarlet</h3>
+    <p>Good Smile Company</p>
+    <p>THB 7,200.00</p>
+    <a href="product1.html?id=10" class="btn-primary">View / Buy</a>
+  </div>
+
+  <div class="product-card" data-category="1/8">
+    <img src="ow.jpg">
+    <h3>Banpresto Umamusume : Pretty Derby BoC'z Mr.C.B.</h3>
+    <p>Good Smile Company</p>
+    <p>THB 850.00</p>
+    <a href="product1.html?id=11" class="btn-primary">View / Buy</a>
+  </div>
+
+  <div class="product-card" data-category="1/7">
+    <img src="kv.jpg">
+    <h3>Umamusume Pretty Derby - Fuji Kiseki</h3>
+    <p>Good Smile Company</p>
+    <p>THB 5,900.00</p>
+    <a href="product1.html?id=12" class="btn-primary">View / Buy</a>
+  </div>
+
+  <div class="product-card" data-category="1/8">
+    <img src="tee5QIRRSSXZB1920234033.jpg">
+    <h3>Sung Jin Woo - Solo Leveling 1/6 (VLAD Collectibles)</h3>
+    <p>Good Smile Company</p>
+    <p>THB 14,900</p>
+    <a href="product1.html?id=13" class="btn-primary">View / Buy</a>
+  </div>
+
+  <div class="product-card" data-category="limited">
+    <img src="tee4PDBIOHOVS18120223956.jpg">
+    <h3>Aizen Sosuke (Verve Studio)</h3>
+    <p>Good Smile Company</p>
+    <p>THB 8,600</p>
+    <a href="product1.html?id=14" class="btn-primary">View / Buy</a>
+  </div>
+
+  <div class="product-card" data-category="limited">
+    <img src="hf.jpg">
+    <h3>Pop Up Parade Jeanne d'Arc (Alter) Avenger</h3>
+    <p>Good Smile Company</p>
+    <p>THB 1,490.00</p>
+    <a href="product1.html?id=15" class="btn-primary">View / Buy</a>
+  </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>JP Figure Shop</h4>
+      <p>International Anime Figure Store</p>
+    </div>
+    <div>
+      <h4>Shop</h4>
+      <a href="shop.html">All Figures</a><br>
+      <a href="privilege.html">Bonus List</a>
+    </div>
+    <div>
+      <h4>Support</h4>
+      <a href="#">Shipping</a><br>
+      <a href="#">Contact</a>
+    </div>
+  </div>
+</footer>
+<script src="shop.Js"></script>
+</body>
+</html>
