@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Product Detail | JP Figure Shop</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; font-family: 'Noto Sans JP', sans-serif; background: #f5f5f5; color: #222; }
+a { text-decoration: none; color: inherit; }
+.container { max-width: 1200px; margin: 40px auto; background: #fff; padding: 30px; border-radius: 12px; }
+.product { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+.main-img img { width: 100%; border-radius: 10px; cursor: pointer; }
+.thumbs { display: flex; gap: 10px; margin-top: 10px; }
+.thumbs img { width: 70px; height: 70px; object-fit: cover; border-radius: 6px; cursor: pointer; border: 2px solid transparent; }
+.thumbs img:hover { border-color: #e60012; }
+.info h1 { font-size: 26px; margin-bottom: 10px; }
+.price { font-size: 24px; color: #e60012; margin: 15px 0; }
+.btn { display: inline-block; background: #e60012; color: #fff; padding: 14px 28px; border-radius: 6px; font-size: 15px; margin-top: 10px; }
+.btn:hover { background: #c4000f; }
+.desc-box { margin-top: 30px; border-top: 1px solid #eee; padding-top: 20px; }
+.back { display: inline-block; margin-top: 20px; color: #666; font-size: 14px; }
+@media (max-width: 900px) { .product { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <div class="product">
+    <div>
+      <div class="main-img">
+        <img id="mainImage" alt="Product Image">
+      </div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+
+    <div class="info">
+      <h1 id="name">Loading...</h1>
+      <div class="price" id="price"></div>
+      <button class="btn" id="buyBtn">Add to Cart</button>
+
+      <div class="desc-box">
+        <h3>Product Description</h3>
+        <p id="desc"></p>
+      </div>
+
+      <a href="shop.html" class="back">← Back to Shop</a>
+    </div>
+  </div>
+</div>
+
+<script>
+const products = {
+  4: { name:"Uma Musume Pretty Derby Trio Try iT Figure Still in Love Figure JAPAN Anime NEW", price:"THB 1,666.91", desc:`UMA MUSUME PRETTY DERBY TRIO-TRY-IT - STILL IN LOVE FIGURE. A new original figure series from Furyu that brings out the charm of the characters with dynamic poses and detailed finish.`, images:["th-11134208-7ra0g-mcx7k9zlcdts57.jpg","wLKJJxoacptAYkMWyrBsQi.jpg"] },
+  5: { name:"Umamusume Pretty Derby Daitaku Helios 1/7 Complete Figure(Pre-order)", price:"THB 6,900.00", desc:`Full of energy and flair, this figure captures Daitaku Helios's charm with a dynamic pose, detailed accessories, and expressive face.`, images:["vftbbhj24uem0hvvf24j2952025594513586012.jpg","fa.jpg"] },
+  6: { name:"Gilgamesh Babylonia", price:"THB 7,900.00", desc:`Fate/Grand Order Babylonia Gilgamesh 1/8 scale figure by Aniplex. Highly detailed and collectible.`, images:["s-l400.jpg","css.jpg"] },
+  7: { name:"Firefly - Honkai: Star Rail 1/6", price:"THB 15,800", desc:`มี 5 เวอร์ชั่นให้เลือก: Game STD / Mecha STD / Game DX / Mecha DX / Sam ver.`, images:["teeITACLMADDZ2152024450.jpg","faw.jpg","va.jpg","qr.jpg"] },
+  8: { name:"Kafka - Honkai: Star Rail 1/7", price:"THB 4,590.00", desc:`Apex Honkai Star Rail Kafka figure. High quality painted 1/7 scale collectible.`, images:["b3.jpg","4a.jpg","b3.jpg","xk.jpg"] },
+  9: { name:"Daiwa Scarlet (Bandai)", price:"THB 670", desc:`BANDAI SPIRITS Banpresto prize figure from popular game Umamusume Pretty Derby.`, images:["tee5LUERJOT3G251020231148.jpg","fx.jpg","nv.jpg"] },
+  10: { name:"Daiwa Scarlet 1/7", price:"THB 7,200.00", desc:`1/7 scale figure of Daiwa Scarlet in racing outfit. Detailed and dynamic.`, images:["n8.jpg","ua.jpg","ot.jpg"] },
+  11: { name:"BoC'z Mr.C.B.", price:"THB 850.00", desc:`Banpresto figure of BoC'z Mr.C.B. from Umamusume Pretty Derby.`, images:["ow.jpg","pz.jpg"] },
+  12: { name:"Fuji Kiseki - Umamusume Pretty Derby", price:"THB 5,900.00", desc:`1/7 scale figure of Fuji Kiseki from Umamusume Pretty Derby. Excellent detail.`, images:["kv.jpg","rq.jpg","y5.jpg"] },
+  13: { name:"Sung Jin Woo - Solo Leveling 1/6 (VLAD Collectibles)", price:"THB 14,900", desc:`Highly detailed 1/6 scale figure of Sung Jin Woo from Solo Leveling.`, images:["tee5QIRRSSXZB1920234033.jpg","fs.jpg","sx.jpg"] },
+  14: { name:"Aizen Sosuke (Verve Studio)", price:"THB 8,600", desc:`Aizen Sosuke figure by Verve Studio from Bleach.`, images:["tee4PDBIOHOVS18120223956.jpg","sw.jpg","cx.jpg"] },
+  15: { name:"Pop Up Parade Jeanne d'Arc (Alter) Avenger", price:"THB 1,490.00", desc:`Pop Up Parade figure of Jeanne d'Arc (Alter) from Fate/Grand Order.`, images:["hf.jpg","tk.jpg","cv.jpg"] }
+};
+
+const idParam = new URLSearchParams(window.location.search).get("id");
+const id = idParam ? parseInt(idParam) : 4; 
+const product = products[id];
+
+if(!product){
+  document.querySelector(".container").innerHTML = "<h2 style='text-align:center'>Product not found</h2>";
+}else{
+  const mainImage = document.getElementById("mainImage");
+  const thumbs = document.getElementById("thumbs");
+  document.getElementById("name").innerText = product.name;
+  document.getElementById("price").innerText = product.price;
+  document.getElementById("desc").innerText = product.desc;
+
+  mainImage.src = product.images[0];
+  product.images.forEach(img=>{
+    const t = document.createElement("img");
+    t.src = img;
+    t.onclick = ()=> mainImage.src = img;
+    thumbs.appendChild(t);
+  });
+
+  document.getElementById("buyBtn").onclick = ()=>{
+    let cart = JSON.parse(localStorage.getItem("cart")) || [];
+    const existing = cart.find(item=>item.id==id);
+    if(existing) existing.qty +=1;
+    else cart.push({id:id, qty:1});
+    localStorage.setItem("cart", JSON.stringify(cart));
+    alert("Added to cart!");
+    window.location.href = "cart.html";
+  };
+}
+</script>
+</body>
+</html>
